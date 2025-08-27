@@ -1,0 +1,114 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+
+    <!-- Linking the css from static folder -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+
+
+    <!-- BootStrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+
+    <!-- my css file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+      <!------------------- Nav Bar ----------------->
+
+   <nav class="navbar navbar-expand-lg bg-body-tertiary customNavStyle" style="padding: 0px;">
+        <div class="container-fluid" id="removePadding">
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse navBarCustomStyle" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link underline-link customNavItemStyle" aria-current="page" href="{% url 'home'%}" >HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link underline-link customNavItemStyle" href="{% url 'about'%}">ABOUT US</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link underline-link customNavItemStyle" href="{% url 'shop'%}">SHOP</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link underline-link customNavItemStyle active" href="#">CONTACT US</a>
+                    </li>
+                </ul>
+               <form class="d-flex" role="search"- method="get" action="{% url 'search'%}">
+                    <input class="form-control me-2 mySearch" type="search" placeholder="Search" aria-label="Search" name="mySearch" id ="mySearch"/>
+                    <button class="btn btn-outline-success myBtn" type="submit" id ="mysearchButtonStyle">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <div class="contactUsPage">
+
+        <div class="OurInfo nunito-sans">
+            <h2>OUR ADDRESS</h2>
+            <p><b>Cairo</b></p>
+            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Distinctio!</p>
+            <p><b>Email:</b>  example@example-books.com</p>
+            <p><b>Phone:</b>  +20 000000000</p>
+            <h2 class="addMarginTop">CONTACT US</h2>
+            <p class="shareLinks" id="linkContactUs">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-linkedin"></i></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a> 
+                    <a href="#"><i class="bi bi-whatsapp"></i></a>          
+                </p>
+        </div>
+        <div>
+            <!-- Demo location -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13809.353063131966!2d31.33843730629884!3d30.084497164972376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14583e21f28cf1d7%3A0x30bcfb14f962d52c!2sBaron%20Empain%20Palace!5e0!3m2!1sen!2seg!4v1754674797382!5m2!1sen!2seg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+
+    <hr>
+
+
+    <!---------------- Messaging Us ---------------->
+
+    <div class="Messaging nunito-sans"> 
+        <h1>Message Us</h1>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="rounded-pill customButtonStyle">Send</button>
+        </form>
+
+        {% if success %}
+        <div class="alert alert-success">Your message has been sent successfully!</div>
+        {% endif %}
+
+
+    </div>
+
+ 
+
+
+
+
+</body>
+</html>

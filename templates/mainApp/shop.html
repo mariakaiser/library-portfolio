@@ -1,0 +1,209 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+
+    <!-- Linking the css from static folder -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+
+
+    <!-- BootStrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+
+    <!-- my css file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+      <!------------------- Nav Bar ----------------->
+
+   <nav class="navbar navbar-expand-lg bg-body-tertiary customNavStyle" style="padding: 0px;">
+        <div class="container-fluid" id="removePadding">
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse navBarCustomStyle" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link underline-link customNavItemStyle" aria-current="page" href="{% url 'home'%}" >HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link underline-link customNavItemStyle" href="{% url 'about'%}">ABOUT US</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link underline-link customNavItemStyle active" href="#">SHOP</a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link underline-link customNavItemStyle" href="{% url 'contactUs'%}">CONTACT US</a>
+                    </li>
+                </ul>
+               <form class="d-flex" role="search"- method="get" action="{% url 'search'%}">
+                    <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="mySearch" id ="mySearch"/>
+                    <button class="btn btn-outline-success myBtn" type="submit" id ="mysearchButtonStyle">Search</button>
+                </form>
+            </div>
+        </div>
+    </nav>
+
+    <!---------------------------------- the shop page ------------------------------->
+
+    <div class="shopPage">
+        <div class="BookFilter nunito-sans ">
+
+           <p>FILTER BY AUTHOR NAME</p>
+           <form method="get" action="{% url 'authorFilter' %}">
+                <select id="authors" class="form-select" name="author" onchange="this.form.submit()">
+                    <option value="">All Authors</option>
+                    {% for author in authors %}
+                    <option value="{{ author.id }}" {% if request.GET.author == author.id|stringformat:"s" %}selected{% endif %}>
+                        {{ author.name }}
+                    </option>
+                    {% endfor %}
+                </select>    
+               
+            </form>
+
+            <p class="filterMargin">FILTER BY PUBLISHER</p>
+            <form method="get" action="{% url 'pubFilter' %}">
+                <select id="publishers" class="form-select" name="pub" onchange="this.form.submit()">
+                    <option value="">All Publishers</option>
+                    {% for publisher in publishers %}
+                    <option value="{{ publisher.id }}"  {% if request.GET.pub == publisher.id|stringformat:"s" %}selected{% endif %}>
+                    {{ publisher.name }}
+                    </option>
+                    {% endfor %}
+                </select>  
+            </form>
+            
+            <p class="filterMargin">FILTER BY LANGUAGE</p>
+            <form method="get" action="{% url 'langFilter' %}">
+                <select id="languages" class="form-select" name="lang" onchange="this.form.submit()">
+                    <option value="">All Languages</option>
+                    {% for language in languages %}
+                    <option value="{{ language.id }}" {% if request.GET.lang == language.id|stringformat:"s" %}selected{% endif %}>
+                        {{ language.name }}
+                    </option>
+                    {% endfor %}
+                </select>  
+            </form>
+
+             <p class="filterMargin">FILTER BY CATEGORY</p>
+            <form method="get" action="{% url 'catFilter' %}">
+                <select id="categories" class="form-select" name="cat" onchange="this.form.submit()">
+                    <option value="">All Categories</option>
+                    {% for category in Categories %}
+                    <option value="{{ category.id }}" {% if request.GET.cat == category.id|stringformat:"s" %}selected{% endif %}>
+                        {{ category.name }}
+                    </option>
+                    {% endfor %}
+                </select>  
+            </form>
+
+        </div>
+<!-- 
+        <div class="booksTable nunito-sans">
+            {% for chunk in book_chunks %}
+            <table>
+                <tr>
+                    {% for book in chunk %}
+                    <td>
+                        <a href="{% url 'bookPage' book.slug %}"><img src="{{ book.image.url }}"></a>
+                    </td>
+                    {% endfor %}
+                </tr>
+                <tr class="removeAstyle">
+                    {% for book in chunk %}
+                    <td>
+                        <a href="{% url 'bookPage' book.slug %}">{{ book.name }}</a>
+                    </td>
+                    {% endfor %}
+                </tr>
+                <tr class="BookInfoLinks">
+                    {% for book in chunk %}
+                    <td>
+                        {% for category in book.categories.all %}
+                        <a href="">
+                            {{ category.name }} 
+                        </a>
+                        {% endfor %}
+                    </td>
+                    {% endfor %}
+
+                </tr>
+                <tr class="BookInfoLinks">
+                    {% for book in chunk %}
+                    <td>
+                        {{ book.author }}
+                    </td>
+                    {% endfor %}
+                </tr>
+                <tr class="BookPrice">
+                    {% for book in chunk %}
+                    <td>
+                        {{ book.price }} EGP
+                    </td>
+                    {% endfor %}
+                </tr>
+            </table> 
+            <br>
+            {% endfor %}
+            
+
+        </div> -->
+
+        <div class="booksGrid nunito-sans">
+            {% for book in books %}
+            <div class="bookCard">
+                <a href="{% url 'bookPage' book.slug %}">
+                    <img src="{{ book.image.url }}" alt="{{ book.name }}">
+                </a>
+                <div class="BookInfoLinks">
+                    <a href="{% url 'bookPage' book.slug %}">{{ book.name }}</a>
+                </div>
+                <div class="BookInfoLinks">
+                    {% for category in book.categories.all %}
+                    <a href="{% url 'catFilter' %}?cat={{category.id }}">{{ category.name }}</a>
+                    {% endfor %}
+                </div>
+                <div class="BookInfoLinks">
+                    <a href="{% url 'authorFilter' %}?author={{ book.author.id }}">{{ book.author }}</a>
+                </div>
+                <div class="BookPrice">
+                    {{ book.price }} EGP
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+
+
+
+
+    </div>
+
+  
+
+
+
+    
+
+
+
+</body>
+</html>

@@ -1,0 +1,500 @@
+
+/****************** Start of Google Fonts ******************/
+.nunito-sans {
+  font-family: "Nunito Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 200;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100,
+    "YTLC" 500;
+}
+
+
+
+.playfair-display {
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+
+.removeAstyle a{
+  all:unset; cursor: pointer;
+}
+.removeAstyle a:hover{
+  color: #000;
+}
+
+
+
+
+
+
+/****************** End of Google Fonts **************/
+
+/*************************************** HOME PAGE******************************* */
+
+#removePadding{
+  padding: 0%;
+}
+
+.customNavStyle{
+  padding: 0px;
+  border-top: 25px solid #FEBAC1; 
+  border-bottom: 10px solid #FEBAC1;
+}
+
+.container-fluid{
+  padding: 0%;
+}
+
+.carousel{
+  margin-left: 5%;
+  margin-right: 5%;
+}
+
+
+
+/* change default search button color */
+.myBtn{
+  color: #E89DA5;
+  border-color: #E89DA5;
+  
+}
+.myBtn:hover{
+  background-color:#FEBAC1;
+  border-color: #FEBAC1;
+}
+
+.myBtn:active,
+.myBtn:focus {
+  background-color:#FEBAC1 !important; /* solid green background */
+  color: white !important; /* white text */
+  border-color:#FEBAC1 !important;
+}
+
+#mySearch:focus, #authors:focus, #publishers:focus, #languages:focus, #categories:focus{
+  border-color:  #FEBAC1;      /* border when focused */
+  box-shadow: 0 0 0 0.25rem rgba(254, 186, 193, 0.25) 
+}
+
+
+/******************* start of underlining effect ******************/
+.underline-link {
+  position: relative;
+}
+
+.underline-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 8px;
+  width: 0%;
+  height: 2px;
+  background-color: #FEBAC1;
+  transition: width 0.3s ease;
+}
+
+.underline-link:hover::after {
+  width: 100%;
+}
+
+/* To override the above class */
+.underliningLower::after{
+   bottom: 0px;
+}
+
+/* Make the slider arrow not conflict with the book imge link */
+/* .carousel-control-next,.carousel-control-prev{
+    width: 500px;
+} */
+#reduceWidth{
+  width:5%;
+}
+
+
+/****************** end of underlining effect ******************/
+
+/* txt on nav bar */
+.customNavItemStyle{
+    font-size: 13px;  
+}
+
+/* nav bar styling */
+.navBarCustomStyle{
+    padding: 25px;
+    border-top:  5px solid #C5C5C5;
+    border-bottom:  5px solid #C5C5C5;
+}
+
+/* Book sections headers */
+.carousel-inner h1{
+    text-align: center;
+    font-weight: 350;
+    margin-bottom: 30px;
+    margin-top: 50px;
+}
+
+/* Book images */
+.carousel-inner img{
+    border-radius: 10px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Book images inside th */
+.carousel-item th {
+    width: 20%;
+    height: auto;
+}
+
+
+/* Book info inside td */
+.carousel-item td {
+    text-align: center;
+}
+
+.BookPrice{
+    color: #E89DA5;
+    font-weight: 500;
+}
+
+/* Book info links */
+.BookInfoLinks a{
+    color: grey;
+    text-decoration: none;
+    opacity: 0.8;
+}
+.BookInfoLinks a:hover{
+    color: black;
+    text-decoration: none;
+    opacity: 1;
+}
+
+
+/* 2 dots style */
+.carousel-indicators [data-bs-target] {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 2px solid Grey;
+  margin: 0 5px;
+
+  transition: background-color 0.3s ease;
+}
+
+.carousel-indicators [data-bs-target]:hover {
+  border-color: #000;
+}
+
+.carousel-indicators .active {
+  width: 11px;
+  height: 11px;
+  background-color: #000;
+  border: none;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: -30px;
+
+}
+
+
+/******************************** BOOKPAGE **************************************/
+
+.imgAndItsData{
+    display: flex;
+    direction: row;
+    margin-left: 5%;
+    margin-top: 50px;
+
+    /* flex-wrap: wrap; */
+    
+}
+
+.imgAndItsData img{
+    border-radius: 10px;
+    width: 30%;
+    margin-right: 30px;
+    margin-bottom: 40px;
+}
+
+.customButtonStyle{
+    height: 40px;
+    width: 140px;
+    background-color: #FEBAC1;
+    border: none;
+    margin-bottom: 20px;
+
+
+    transition: background-color 0.3s ease;
+}
+
+.customButtonStyle:hover{
+   background-color: lightgray;
+}
+
+.shareLinks a{
+  padding-left: 3px;
+  padding-right: 3px;
+  color: darkgray;
+
+  transition: color 0.3s ease;
+}
+
+.shareLinks a:hover{
+  padding-left: 3px;
+  padding-right: 3px;
+  color: black;
+}
+
+.BookData{
+  width: 60%;
+  margin-right: 80px;
+}
+
+.BookData p{
+  font-size: 16px;
+}
+
+.switchingTabsList {
+  display: flex;
+  flex-direction: column;
+  padding-top: 40px;
+  border-top: 0.1px solid #C5C5C5;
+}
+
+
+.switchingTabsList ul{
+  list-style-type: none;
+  display: flex;       /* make it horizontal */  
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.switchingTabsList ul li{
+  padding: 0px 5%;
+  color: Gray;
+
+  transition: color 0.3s ease;
+}
+.switchingTabsList ul li:hover{
+  color: black;
+}
+
+.DescriptionDiv{
+  padding: 1% 7%;
+  padding-bottom: 30px; 
+}
+
+.additionInfoDiv{
+  padding-left: 30%;
+  padding-right: 30%;
+  position: relative;
+  
+  display: none;
+  padding-bottom: 50px;  
+}
+.additionInfoDiv td{
+   color: Gray;
+}
+
+.reviewsDiv{
+  margin-top: 30px;
+  display: flex; 
+  gap:10%;
+  padding-left: 20%;
+  padding-bottom: 50px;  
+}
+.reviewsDiv button{
+   margin-left: 15%;
+}
+
+.reviewsDiv h2{
+   margin-bottom: 30px;
+}
+
+
+
+#BookpriceBookKPage{
+  font-size: 23px; font-weight: 500;
+}
+
+.bi-check2-circle{
+  color: #FEBAC1; padding-right: 5px;
+}
+
+.genre{
+  border-top: 0.1px solid #C5C5C5; padding-top: 20px;
+}
+
+#rowPadding{
+  padding-left: 25%;
+}
+
+
+.reviewsDiv{}
+
+
+/******************************** About Page ***********************************/
+
+.aboutContainer{
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two equal halves */
+  gap: 100px; /* optional space between them */
+  margin: 5%;
+}
+
+.aboutContainer img{
+   width: 100%;
+   border-radius: 5%;
+}
+
+.aboutContainer h1{
+   font-weight: 350;
+   margin-bottom: 30px;
+}
+
+.aboutContainer p{
+   color: #83837F;
+}
+
+.keepInTouch{
+  border-top: 1px solid #C5C5C5;
+  padding-top: 30px;
+}
+
+/******************************* Contact Us Page ******************************/
+
+.contactUsPage{
+  display: flex;
+  gap:10%;
+  justify-content: center; /* centers horizontally */
+  margin-top: 40px;
+  margin-bottom: 4%;
+}
+
+
+.OurInfo h2{
+   font-weight: 350;
+   padding-bottom: 20px;
+   border-bottom: 1px solid #C5C5C5;
+}
+
+.OurInfo p{
+   color: #83837F;
+}
+
+#linkContactUs{
+  margin-top: 20px;
+}
+.addMarginTop{
+  margin-top: 15%;
+}
+
+.Messaging{
+  margin-left: 5%;
+  margin-top: 50px;
+}
+.Messaging h1{
+  font-weight: 350;
+  padding-bottom: 20px;
+  margin-left: 3.5%;
+}
+.Messaging button{
+  margin-left: 4%;
+}
+
+/********************************* Shop Page ***********************************/
+
+.shopPage{
+  margin-left: 5%;
+  margin-right: 5%;
+  margin-top: 3%;
+  display: flex;
+  gap:50px;
+}
+
+.BookFilter{
+  flex: 1;
+ /* border: 1px solid black;  */
+}
+
+.booksTable{
+  flex: 3;
+}
+
+.BookFilter p{
+font-weight: 400;
+color: #83837F;
+}
+
+
+.form-select {
+  border-color: #C5C5C5;
+  color: #83837F;
+  margin-bottom: 35px;
+}
+
+.form-select:focus {
+  border-color:  #FEBAC1;      /* border when focused */
+  box-shadow: 0 0 0 0.25rem rgba(254, 186, 193, 0.25) 
+}
+
+.filterMargin{
+  padding-top: 25px;
+  border-top: 0.1px solid #C5C5C5;
+}
+
+.booksTable img{
+  width: 100%;
+  margin-right: 5%;
+  border-radius: 10px;
+}
+
+.booksTable td{
+  width: 25%;
+  
+}
+
+.booksTable table{
+  border-collapse: separate; /* allow spacing to work */
+  border-spacing: 10px 0px; /* space between columns (and rows) */
+}
+
+.booksTable td{
+  text-align: center;
+}
+
+
+
+/* Making shop page a grid instead of table */
+
+.booksGrid {
+    flex: 3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2%;
+}
+
+.bookCard{
+    text-align: center;
+}
+.bookCard img {
+width: 100%;
+border-radius: 10px;
+}
+
+#mysearchButtonStyle{
+  --bs-btn-color: #E89DA5;
+  --bs-btn-border-color: #E89DA5;
+  --bs-btn-hover-bg: #E89DA5;
+}
+#mysearchButtonStyle:hover{
+  border-color: #E89DA5;
+}

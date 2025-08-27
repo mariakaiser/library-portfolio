@@ -1,0 +1,190 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>title</title>
+
+    <!-- Linking the css from static folder -->
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+
+
+    <!-- my css file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+    <!------------------- Nav Bar ----------------->
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary customNavStyle"  style="padding: 0px;">
+    <div class="container-fluid" id="removePadding">
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse navBarCustomStyle" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link underline-link customNavItemStyle active" aria-current="page" href="#" >HOME</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link underline-link customNavItemStyle" href="{% url 'about'%}">ABOUT US</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link underline-link customNavItemStyle" href="{% url 'shop'%}">SHOP</a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link underline-link customNavItemStyle" href="{% url 'contactUs'%}">CONTACT US</a>
+                </li>
+            </ul>
+            <!-- <a class="navbar-brand" href="#">Navbar</a> -->
+            <form class="d-flex" role="search"- method="get" action="{% url 'search'%}">
+                <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" name="mySearch" id ="mySearch"/>
+                <button class="btn btn-outline-success myBtn" type="submit" id ="mysearchButtonStyle">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<!------------------ First Carousal ------------->
+
+<div id="carouselExample" class="carousel slide">
+     <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExample" data-bs-slide-to="1" aria-label="Slide 2"></button>
+     </div>
+  <div class="carousel-inner nunito-sans ">
+        <h1>New Releases</h1>
+        {% for chunk in book_chunks %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">    
+            <table>
+                    <tr class="removeAstyle" >
+                        {% for book in chunk %}
+                        <th>
+                            <a href="{% url 'bookPage' book.slug %}"><img src="{{book.image.url}}"></a>
+                        </th>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        {% for book in chunk %}
+                        <td>
+                            {{book.name}}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    <tr class="BookInfoLinks">
+                        {% for book in chunk %}
+                        <td>
+                            {% for category in book.categories.all %}
+                                <a href="{% url 'catFilter' %}?cat={{category.id }}">{{ category.name }}</a>
+                            {% endfor %}  
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    <tr class="BookInfoLinks">
+                        {% for book in chunk %}
+                        <td>
+                            <a href="{% url 'authorFilter' %}?author={{ book.author.id }}">{{book.author}}</a>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    <tr class="BookPrice">
+                        {% for book in chunk %}
+                        <td>
+                            {{book.price}} EGP
+                        </td>
+                        {% endfor %}
+                    </tr>
+            </table>
+        </div>
+        {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev" id="reduceWidth">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next"  id="reduceWidth">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+<!------------------ Second Carousal ------------->
+
+<div id="carouselExample2" class="carousel slide">
+     <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExample2" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExample2" data-bs-slide-to="1" aria-label="Slide 2"></button>
+     </div>
+  <div class="carousel-inner nunito-sans ">
+        <h1>Bestsellers</h1>
+        {% for chunk in bestseller_chunks %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">    
+            <table>
+                    <tr>
+                         {% for book in chunk %}
+                        <th>        
+                            <a href="{% url 'bookPage' book.slug %}"><img src="{{ book.image.url }}"></a>    
+                        </th>
+                        {% endfor %}
+                    </tr>
+                    <tr>
+                        {% for book in chunk %}
+                        <td>
+                            {{ book.name }}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    <tr class="BookInfoLinks">
+                        {% for book in chunk %}
+                        <td>
+                            {% for category in book.categories.all %}
+                                <a href="{% url 'catFilter' %}?cat={{category.id }}">{{ category.name }}</a>
+                            {% endfor %}  
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    <tr class="BookInfoLinks">
+                        {% for book in chunk %}
+                        <td>
+                            <a href="{% url 'authorFilter' %}?author={{ book.author.id }}">{{ book.author }}</a>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    <tr class="BookPrice">
+                        {% for book in chunk %}
+                        <td>
+                            {{ book.price }} EGP
+                        </td>
+                        {% endfor %}
+                    </tr>
+            </table>
+        </div>
+        {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample2" data-bs-slide="prev"  id="reduceWidth">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample2" data-bs-slide="next"  id="reduceWidth">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+    
+</body>
+</html>
